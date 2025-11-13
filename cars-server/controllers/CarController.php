@@ -102,4 +102,22 @@ class CarController
 
         echo ResponseService::response(200, $car);
     }
+    private function handleDelete(): void
+    {
+        if (!isset($_GET['id'])) {
+            echo ResponseService::response(400, "ID is missing");
+            return;
+        }
+
+        $id = (int) $_GET['id'];
+
+        $deleted = CarService::deleteCar($id);
+
+        if (!$deleted) {
+            echo ResponseService::response(404, "Car not found");
+            return;
+        }
+
+        echo ResponseService::response(200, ["message" => "Car deleted"]);
+    }
 }
