@@ -74,4 +74,32 @@ class CarController
 
         return $data;
     }
+    private function handlePut(): void
+    {
+        if (!isset($_GET['id'])) {
+            echo ResponseService::response(400, "ID is missing");
+            return;
+        }
+
+        $id   = (int) $_GET['id'];
+        $data = $this->getJsonBody();
+
+        $name  = trim($data['name'] ?? '');
+        $year  = trim($data['year'] ?? '');
+        $color = trim($data['color'] ?? '');
+
+        if ($name === '' || $year === '' || $color === '') {
+            echo ResponseService::response(400, "name, year and color are required");
+            return;
+        }
+
+        $car = CarService::updateCar($id, $name, $year, $color);
+
+        if ($car === null) {
+            echo ResponseService::response(404, "Car not found");
+            return;
+        }
+
+        echo ResponseService::response(200, $car);
+    }
 }
