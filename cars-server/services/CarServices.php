@@ -25,4 +25,18 @@ class CarService
             $cars
         );
     }
+
+    public static function createCar(string $name, string $year, string $color): array
+    {
+        global $connection;
+
+        $sql = "INSERT INTO cars (name, year, color) VALUES (?, ?, ?)";
+        $stmt = $connection->prepare($sql);
+        $stmt->bind_param("sss", $name, $year, $color);
+        $stmt->execute();
+
+        $id = (int) $connection->insert_id;
+
+        return self::findCarByID($id);
+    }
 }
