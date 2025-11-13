@@ -11,7 +11,7 @@ class CarService
 
         $car = Car::find($connection, $id);
 
-        return $car ? $car->toArray() : null;
+        return $car ? (array) $car : null;
     }
 
     public static function findAllCars(): array
@@ -21,7 +21,7 @@ class CarService
         $cars = Car::findAll($connection);
 
         return array_map(
-            fn(Car $car) => $car->toArray(),
+            fn(Car $car) => (array) $car,
             $cars
         );
     }
