@@ -39,4 +39,18 @@ class CarService
 
         return self::findCarByID($id);
     }
+
+    public static function updateCar(int $id, string $name, string $year, string $color): ?array
+    {
+        global $connection;
+
+        $sql = "UPDATE cars SET name = ?, year = ?, color = ? WHERE id = ?";
+        $stmt = $connection->prepare($sql);
+        $stmt->bind_param("sssi", $name, $year, $color, $id);
+        $stmt->execute();
+
+        $car = self::findCarByID($id);
+
+        return $car;
+    }
 }
