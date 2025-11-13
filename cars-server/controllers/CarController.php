@@ -7,6 +7,28 @@ require_once __DIR__ . "/../services/CarServices.php";
 class CarController
 {
 
+    public function handle(): void
+    {
+        $method = $_SERVER['REQUEST_METHOD'];
+
+        switch ($method) {
+            case 'GET':
+                $this->handleGet();
+                break;
+            case 'POST':
+                $this->handlePost();
+                break;
+            case 'PUT':
+                $this->handlePut();
+                break;
+            case 'DELETE':
+                $this->handleDelete();
+                break;
+            default:
+                echo ResponseService::response(405, "Method Not Allowed");
+        }
+    }
+
     private function getCarByID(): void
     {
         if (!isset($_GET["id"])) {
