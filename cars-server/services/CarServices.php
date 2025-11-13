@@ -53,4 +53,16 @@ class CarService
 
         return $car;
     }
+
+    public static function deleteCar(int $id): bool
+    {
+        global $connection;
+
+        $sql = "DELETE FROM cars WHERE id = ?";
+        $stmt = $connection->prepare($sql);
+        $stmt->bind_param("i", $id);
+        $stmt->execute();
+
+        return $stmt->affected_rows > 0;
+    }
 }
