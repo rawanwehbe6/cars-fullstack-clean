@@ -1,0 +1,25 @@
+<?php
+
+class CarService
+{
+    public static function findCarByID(int $id): ?array
+    {
+        global $connection;
+
+        $car = Car::find($connection, $id);
+
+        return $car ? $car->toArray() : null;
+    }
+
+    public static function findAllCars(): array
+    {
+        global $connection;
+
+        $cars = Car::findAll($connection);
+
+        return array_map(
+            fn(Car $car) => $car->toArray(),
+            $cars
+        );
+    }
+}
